@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#090b11">
+  <meta name="description" content="Create a custom esports-style Chess.com banner from your real chess statistics. Free, instant PNG export.">
+  <title>Knight Studio — Chess.com Banner Generator</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700;800;900&family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./styles.css">
+  <script src="./app.js" defer></script>
+</head>
+<body>
+  <div class="grain"></div>
+  <header class="topbar">
+    <a class="brand" href="./" aria-label="Knight Studio home">
+      <span class="brand-mark">♞</span><span>KNIGHT<span class="brand-muted">STUDIO</span></span>
+    </a>
+    <div class="top-meta"><span class="live-dot"></span> FREE CHESS.COM BANNER LAB <span class="top-divider"></span><span class="version">V1.0</span></div>
+    <a class="github-link" href="https://github.com/Metablist/chess-banner-generator" target="_blank" rel="noreferrer">SOURCE CODE <span>↗</span></a>
+  </header>
+
+  <main class="shell">
+    <section class="intro">
+      <div class="eyebrow"><span class="eyebrow-line"></span> YOUR GAME. YOUR IDENTITY.</div>
+      <h1>MAKE YOUR <span>MOVE.</span></h1>
+      <p class="intro-copy">Turn your Chess.com stats into a banner worth showing off.</p>
+    </section>
+
+    <section class="workspace">
+      <aside class="panel controls-panel">
+        <div class="panel-heading"><span class="step-number">01</span><div><h2>PLAYER PROFILE</h2><p>Pull your real Chess.com stats</p></div></div>
+        <form id="lookup-form" class="lookup-form">
+          <label for="username">CHESS.COM USERNAME</label>
+          <div class="input-row"><span class="at-symbol">@</span><input id="username" name="username" placeholder="Enter username" autocomplete="off" maxlength="25" required><button id="lookup-btn" type="submit" aria-label="Fetch player stats">↗</button></div>
+          <div id="lookup-status" class="status" role="status" aria-live="polite">Public profile · No login required</div>
+        </form>
+        <div class="profile-strip" id="profile-strip">
+          <div class="avatar-placeholder" id="profile-avatar">♞</div>
+          <div class="profile-info"><strong id="profile-name">YOUR PLAYER</strong><span id="profile-subtitle">Waiting for Chess.com data</span></div>
+          <span class="profile-state" id="profile-state">DEMO</span>
+        </div>
+
+        <div class="section-rule"></div>
+        <div class="panel-heading compact"><span class="step-number">02</span><div><h2>CHOOSE YOUR STYLE</h2><p>Eight original art directions</p></div></div>
+        <div class="template-grid" id="template-grid">
+          <button class="template-card active" data-template="esports"><span class="template-thumb thumb-esports"><i>♞</i><b>01</b></span><span>Dark esports</span></button>
+          <button class="template-card" data-template="minimal"><span class="template-thumb thumb-minimal"><i>♟</i><b>02</b></span><span>Minimalist</span></button>
+          <button class="template-card" data-template="neon"><span class="template-thumb thumb-neon"><i>✳</i><b>03</b></span><span>Purple neon</span></button>
+          <button class="template-card" data-template="crimson"><span class="template-thumb thumb-crimson"><i>♜</i><b>04</b></span><span>Redline</span></button>
+          <button class="template-card" data-template="grandmaster"><span class="template-thumb thumb-grandmaster"><i>♛</i><b>05</b></span><span>Grandmaster</span></button>
+          <button class="template-card" data-template="cyber"><span class="template-thumb thumb-cyber"><i>⌘</i><b>06</b></span><span>Cyberpunk</span></button>
+          <button class="template-card" data-template="clean"><span class="template-thumb thumb-clean"><i>♗</i><b>07</b></span><span>Clean white</span></button>
+          <button class="template-card" data-template="gold"><span class="template-thumb thumb-gold"><i>♔</i><b>08</b></span><span>Royal gold</span></button>
+        </div>
+
+        <div class="section-rule"></div>
+        <div class="panel-heading compact"><span class="step-number">03</span><div><h2>MAKE IT YOURS</h2><p>Fine tune every detail</p></div></div>
+        <div class="control-group">
+          <label for="display-name">DISPLAY NAME</label>
+          <input id="display-name" class="text-control" value="YOUR NAME" maxlength="25">
+        </div>
+        <div class="control-grid">
+          <div class="control-group"><label for="format">CANVAS FORMAT</label><select id="format" class="text-control"><option value="youtube">YouTube · 2560 × 1440</option><option value="discord">Discord · 960 × 540</option><option value="twitter">X / Twitter · 1500 × 500</option><option value="twitch">Twitch · 1200 × 480</option><option value="custom">Custom dimensions</option></select></div>
+          <div class="control-group"><label for="font-family">TYPEFACE</label><select id="font-family" class="text-control"><option value="Space Grotesk">Space Grotesk</option><option value="Barlow Condensed">Barlow Condensed</option><option value="DM Sans">DM Sans</option><option value="Playfair Display">Playfair Display</option><option value="DM Mono">DM Mono</option></select></div>
+        </div>
+        <div id="custom-size" class="control-grid custom-size hidden"><div class="control-group"><label for="custom-width">WIDTH (PX)</label><input id="custom-width" class="text-control" type="number" min="320" max="4096" value="1600"></div><div class="control-group"><label for="custom-height">HEIGHT (PX)</label><input id="custom-height" class="text-control" type="number" min="180" max="4096" value="900"></div></div>
+        <div class="control-grid color-grid">
+          <div class="control-group"><label for="background-color">BACKGROUND</label><div class="color-input"><input id="background-color" type="color" value="#0b1020"><span id="background-value">#0B1020</span></div></div>
+          <div class="control-group"><label for="accent-color">ACCENT</label><div class="color-input"><input id="accent-color" type="color" value="#a8ff60"><span id="accent-value">#A8FF60</span></div></div>
+        </div>
+        <div class="control-group range-group"><div class="range-label"><label for="text-size">TEXT SCALE</label><output id="text-size-value">100%</output></div><input id="text-size" type="range" min="75" max="130" value="100"></div>
+        <div class="toggle-row"><label for="show-avatar">PROFILE IMAGE</label><input id="show-avatar" type="checkbox" checked><span class="toggle-ui"></span></div>
+        <div class="stat-options">
+          <div class="range-label"><label>VISIBLE STATISTICS</label><span class="micro-label">TOGGLE ON / OFF</span></div>
+          <div class="stat-toggles">
+            <label><input type="checkbox" data-stat="rapid" checked><span>Rapid</span></label>
+            <label><input type="checkbox" data-stat="blitz" checked><span>Blitz</span></label>
+            <label><input type="checkbox" data-stat="bullet" checked><span>Bullet</span></label>
+            <label><input type="checkbox" data-stat="record" checked><span>W / L / D</span></label>
+            <label><input type="checkbox" data-stat="peak" checked><span>Peak</span></label>
+            <label><input type="checkbox" data-stat="games" checked><span>Games</span></label>
+          </div>
+        </div>
+      </aside>
+
+      <section class="preview-column">
+        <div class="preview-topline"><div><span class="step-number">04</span><span class="preview-title">LIVE CANVAS</span></div><span class="preview-resolution" id="resolution-label">2560 × 1440 PX</span></div>
+        <div class="canvas-frame"><div class="canvas-wrap"><canvas id="banner-canvas" width="2560" height="1440" aria-label="Live banner preview"></canvas></div><div class="canvas-corner corner-tl"></div><div class="canvas-corner corner-br"></div></div>
+        <div class="preview-footer"><span><span class="live-dot"></span> LIVE PREVIEW</span><span>CHANGES UPDATE IN REAL TIME</span></div>
+        <div class="download-card"><div class="download-copy"><span class="download-icon">↓</span><div><strong>READY TO EXPORT?</strong><span>Your banner, full resolution. No watermark.</span></div></div><button id="download-btn" class="download-btn"><span>DOWNLOAD PNG</span><b>↓</b></button></div>
+        <p class="fine-print">Free forever. No account. No watermark. Your data stays in your browser.</p>
+      </section>
+    </section>
+    <footer><span>KNIGHT STUDIO © 2026</span><span>NOT AFFILIATED WITH CHESS.COM · POWERED BY PUBLIC PLAYER DATA</span><a href="https://www.chess.com/news/view/published-data-api" target="_blank" rel="noreferrer">CHESS.COM API ↗</a></footer>
+  </main>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+</body>
+</html>
