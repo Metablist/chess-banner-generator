@@ -48,13 +48,13 @@
     } catch (_) {}
     const base = "https://api.chess.com/pub/player/" + encodeURIComponent(username);
     const headers = { "Accept": "application/json" };
-    const [profileResponse, statsResponse] = await Promise.all([
-      fetch(base, { headers }), fetch(base + "/stats", { headers })
-    ]);
+    // Chess.com advises serial PubAPI requests; parallel calls can trigger 429 responses.
+    const profileResponse = await fetch(base, { headers });
     if (profileResponse.status === 404) throw new Error("We couldn't find that Chess.com username. Check the spelling and try again.");
     if (!profileResponse.ok) throw new Error(profileResponse.status === 429 ? "Chess.com is receiving too many requests. Please wait a moment." : "Chess.com profile lookup failed (" + profileResponse.status + "). Please try again.");
-    if (!statsResponse.ok && statsResponse.status !== 404) throw new Error(statsResponse.status === 429 ? "Chess.com rate limit reached. Please try again shortly." : "We found the player, but Chess.com statistics are temporarily unavailable.");
     const profile = await profileResponse.json();
+    const statsResponse = await fetch(base + "/stats", { headers });
+    if (!statsResponse.ok && statsResponse.status !== 404) throw new Error(statsResponse.status === 429 ? "Chess.com rate limit reached. Please try again shortly." : "We found the player, but Chess.com statistics are temporarily unavailable.");
     const rawStats = statsResponse.ok ? await statsResponse.json() : {};
     const data = {
       profile,
@@ -70,6 +70,7 @@
   }
   function applyPlayer(data, username) {
     state.username = username;
+    state.avatarImage = null; state.avatarPromise = null;
     state.profile = data.profile;
     state.stats = data.modes;
     const profile = data.profile;
@@ -153,7 +154,8 @@
     const s = statsForBanner(), out = [];
     if (state.visible.rapid) out.push(["RAPID",number(s.rapid)]);
     if (state.visible.blitz) out.push(["BLITZ",number(s.blitz)]);
-    if (state.visible.bullet) out.push(["BULLET",number(s.bullet)]);\n    if (state.visible.daily) out.push(["DAILY",number(s.daily)]);
+    if (state.visible.bullet) out.push(["BULLET",number(s.bullet)]);
+    if (state.visible.daily) out.push(["DAILY",number(s.daily)]);
     if (state.visible.peak) out.push(["PEAK",number(s.peak)]);
     if (state.visible.games) out.push(["GAMES",number(s.games)]);
     if (state.visible.record) out.push(["W / L / D · WIN RATE",s.wins===null?"—":number(s.wins)+" / "+number(s.losses)+" / "+number(s.draws)+" · "+s.winRate+"%"]);
