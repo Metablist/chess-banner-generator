@@ -17,3 +17,8 @@ This is a static HTML/CSS/JavaScript project. GitHub Pages deploys the repositor
 Chess.com statistics are public data and may be absent for players who have not played a given time control. The PubAPI refreshes its cached data periodically and may rate-limit parallel requests; this app makes requests sequentially and caches results locally.
 
 The project is independent and is not affiliated with Chess.com.
+
+## Credits
+
+- Project owner and maintainer: [@Metablist](https://github.com/Metablist)
+- AI-assisted implementation and code contributions: ChatGPT by OpenAI
