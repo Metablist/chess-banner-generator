@@ -272,7 +272,7 @@
     state.background=palette[0];state.accent=palette[1];
     $("#background-color").value=state.background;$("#accent-color").value=state.accent;
     $("#background-value").textContent=state.background.toUpperCase();$("#accent-value").textContent=state.accent.toUpperCase();
-    syncActivePalette();
+    document.querySelectorAll(".palette-swatch").forEach(button => button.classList.remove("active"));
   }
   $("#template-grid").addEventListener("click",event=>{
     const button=event.target.closest("[data-template]");if(!button)return;
