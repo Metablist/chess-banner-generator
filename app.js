@@ -4,11 +4,11 @@
   const canvas = $("#banner-canvas");
   const ctx = canvas.getContext("2d");
   const state = {
-    username: "", profile: null, stats: null, template: "esports",
+    username: "", profile: null, stats: null, avatarImage: null, avatarPromise: null, template: "esports",
     format: "youtube", width: 2560, height: 1440,
     displayName: "YOUR NAME", font: "Space Grotesk", background: "#0b1020",
     accent: "#a8ff60", textScale: 1, showAvatar: true,
-    visible: { rapid: true, blitz: true, bullet: true, record: true, peak: true, games: true }
+    visible: { rapid: true, blitz: true, bullet: true, daily: true, record: true, peak: true, games: true }
   };
   const formats = {
     youtube: [2560, 1440], discord: [960, 540],
@@ -135,15 +135,25 @@
   function base(bg = state.background) { rect(0,0,state.width,state.height,bg); }
   function drawAvatar(x,y,size,ring) {
     if (!state.showAvatar || !state.profile?.avatar) return false;
-    const img = new Image(); img.crossOrigin = "anonymous"; img.referrerPolicy = "no-referrer";
-    img.onload = () => { ctx.save();ctx.beginPath();ctx.arc(x+size/2,y+size/2,size/2,0,Math.PI*2);ctx.clip();ctx.drawImage(img,x,y,size,size);ctx.restore();ctx.strokeStyle=ring;ctx.lineWidth=Math.max(2,size*.025);ctx.beginPath();ctx.arc(x+size/2,y+size/2,size/2,0,Math.PI*2);ctx.stroke(); };
-    img.src = state.profile.avatar; return true;
+    if (!state.avatarImage && !state.avatarPromise) {
+      state.avatarPromise = new Promise(resolve => {
+        const img = new Image(); img.crossOrigin = "anonymous"; img.referrerPolicy = "no-referrer";
+        img.onload = () => { state.avatarImage = img; resolve(true); render(); };
+        img.onerror = () => { resolve(false); };
+        img.src = state.profile.avatar;
+      });
+    }
+    const img = state.avatarImage;
+    if (!img) return true;
+    ctx.save();ctx.beginPath();ctx.arc(x+size/2,y+size/2,size/2,0,Math.PI*2);ctx.clip();ctx.drawImage(img,x,y,size,size);ctx.restore();
+    ctx.strokeStyle=ring;ctx.lineWidth=Math.max(2,size*.025);ctx.beginPath();ctx.arc(x+size/2,y+size/2,size/2,0,Math.PI*2);ctx.stroke();
+    return true;
   }
   function statItems() {
     const s = statsForBanner(), out = [];
     if (state.visible.rapid) out.push(["RAPID",number(s.rapid)]);
     if (state.visible.blitz) out.push(["BLITZ",number(s.blitz)]);
-    if (state.visible.bullet) out.push(["BULLET",number(s.bullet)]);
+    if (state.visible.bullet) out.push(["BULLET",number(s.bullet)]);\n    if (state.visible.daily) out.push(["DAILY",number(s.daily)]);
     if (state.visible.peak) out.push(["PEAK",number(s.peak)]);
     if (state.visible.games) out.push(["GAMES",number(s.games)]);
     if (state.visible.record) out.push(["W / L / D",s.wins===null?"—":number(s.wins)+" / "+number(s.losses)+" / "+number(s.draws)]);
