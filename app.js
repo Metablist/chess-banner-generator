@@ -260,11 +260,19 @@
     (renderers[state.template]||esports)();
     $("#resolution-label").textContent=state.width+" × "+state.height+" PX";
   }
+  function syncActivePalette() {
+    document.querySelectorAll(".palette-swatch").forEach(button => {
+      const matches = button.dataset.bg.toLowerCase() === state.background.toLowerCase()
+        && button.dataset.accent.toLowerCase() === state.accent.toLowerCase();
+      button.classList.toggle("active", matches);
+    });
+  }
   function syncPalette(template) {
     const palette=palettes[template]||palettes.esports;
     state.background=palette[0];state.accent=palette[1];
     $("#background-color").value=state.background;$("#accent-color").value=state.accent;
     $("#background-value").textContent=state.background.toUpperCase();$("#accent-value").textContent=state.accent.toUpperCase();
+    syncActivePalette();
   }
   $("#template-grid").addEventListener("click",event=>{
     const button=event.target.closest("[data-template]");if(!button)return;
@@ -280,11 +288,11 @@
     $("#background-color").value=state.background;$("#accent-color").value=state.accent;
     $("#background-value").textContent=state.background.toUpperCase();
     $("#accent-value").textContent=state.accent.toUpperCase();
-    document.querySelectorAll(".palette-swatch").forEach(el=>el.classList.toggle("active",el===button));
+    syncActivePalette();
     render();
   });
-  $("#background-color").addEventListener("input",e=>{state.background=e.target.value;$("#background-value").textContent=state.background.toUpperCase();document.querySelectorAll(".palette-swatch").forEach(el=>el.classList.remove("active"));render();});
-  $("#accent-color").addEventListener("input",e=>{state.accent=e.target.value;$("#accent-value").textContent=state.accent.toUpperCase();document.querySelectorAll(".palette-swatch").forEach(el=>el.classList.remove("active"));render();});
+  $("#background-color").addEventListener("input",e=>{state.background=e.target.value;$("#background-value").textContent=state.background.toUpperCase();syncActivePalette();render();});
+  $("#accent-color").addEventListener("input",e=>{state.accent=e.target.value;$("#accent-value").textContent=state.accent.toUpperCase();syncActivePalette();render();});
   $("#text-size").addEventListener("input",e=>{state.textScale=Number(e.target.value)/100;$("#text-size-value").textContent=e.target.value+"%";render();});
   $("#show-avatar").addEventListener("change",e=>{state.showAvatar=e.target.checked;render();});
   document.querySelectorAll("[data-stat]").forEach(input=>input.addEventListener("change",e=>{state.visible[e.target.dataset.stat]=e.target.checked;render();}));
