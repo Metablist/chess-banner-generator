@@ -156,7 +156,7 @@
     if (state.visible.bullet) out.push(["BULLET",number(s.bullet)]);\n    if (state.visible.daily) out.push(["DAILY",number(s.daily)]);
     if (state.visible.peak) out.push(["PEAK",number(s.peak)]);
     if (state.visible.games) out.push(["GAMES",number(s.games)]);
-    if (state.visible.record) out.push(["W / L / D",s.wins===null?"—":number(s.wins)+" / "+number(s.losses)+" / "+number(s.draws)]);
+    if (state.visible.record) out.push(["W / L / D · WIN RATE",s.wins===null?"—":number(s.wins)+" / "+number(s.losses)+" / "+number(s.draws)+" · "+s.winRate+"%"]);
     return out;
   }
   function commonName(color, size, x, y, maxWidth, align="left") { fitText((state.displayName || state.username || "YOUR NAME").toUpperCase(),x,y,maxWidth,size,color,800,align); }
